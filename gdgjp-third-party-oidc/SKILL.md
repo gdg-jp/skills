@@ -25,7 +25,7 @@ Store the returned client secret only in the application's secret configuration.
 
 ## Implement sign-in
 
-1. Obtain endpoints and signing-key metadata through OIDC discovery for `https://accounts.gdgs.jp`; do not hard-code endpoint paths or signing keys.
+1. Obtain endpoints and signing-key metadata through OIDC discovery for `https://accounts.gdgs.jp`; do not hard-code endpoint paths or signing keys. The short paths `/authorize`, `/oauth/token`, and `/userinfo` are deprecated: never use them in a new integration, and when an existing one does, replace them with the endpoints from discovery.
 2. Start Authorization Code flow with PKCE `S256`, a high-entropy state value, and a nonce. Request `openid` and only the additional scopes the application needs.
 3. Store the PKCE verifier, state, nonce, and a short expiration in an authenticated, browser-bound transaction. Use the registered callback URI exactly.
 4. On the callback, reject missing or expired transactions, provider errors, state mismatch, nonce mismatch, and code-exchange failures. Consume the transaction whether the callback succeeds or fails.
